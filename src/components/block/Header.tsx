@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Gallery", to: "/gallery" },
+  // { label: "Gallery", to: "/gallery" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "Track Order", to: "/track" },
@@ -33,12 +33,12 @@ export default function Header() {
     <header
       className={`sticky top-0 z-100 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-[#FFFFFF]/95 backdrop-blur-md shadow-[0_2px_24px_-6px_rgba(11,29,58,0.25)]"
+          ? "bg-[#FFFFFF]/95 backdrop-blur-md shadow-[0_2px_24px_-6px_rgba(9,3,47,0.25)]"
           : "bg-[#FFFFFF]"
       }`}
     >
-      {/* Thin navy accent line */}
-      <div className="h-0.5 w-full bg-linear-to-r from-transparent via-[#0B1D3A]/60 to-transparent" />
+      {/* Thin accent line */}
+      <div className="h-0.5 w-full bg-linear-to-r from-transparent via-[#09032F]/60 to-transparent" />
 
       {/* Main wrapper */}
       <div className="flex w-full justify-center">
@@ -52,10 +52,10 @@ export default function Header() {
               className="group relative flex items-center"
               aria-label="MJBD Home"
             >
-              <span className="text-2xl font-black tracking-[0.25em] text-[#0B1D3A] transition-colors duration-300 group-hover:text-[#C8102E] sm:text-3xl">
+              <span className="text-2xl font-black tracking-[0.25em] text-[#09032F] transition-colors duration-300 group-hover:text-[#ED3237] sm:text-3xl">
                 LOGO
               </span>
-              <span className="pointer-events-none absolute -bottom-1 left-0 h-0.5 w-0 bg-[#C8102E] transition-all duration-500 group-hover:w-full" />
+              <span className="pointer-events-none absolute -bottom-1 left-0 h-0.5 w-0 bg-[#ED3237] transition-all duration-500 group-hover:w-full" />
             </Link>
 
             {/* Desktop nav */}
@@ -67,8 +67,8 @@ export default function Header() {
                   className={({ isActive }) =>
                     `group relative px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 lg:px-4 ${
                       isActive
-                        ? "text-[#0B1D3A]"
-                        : "text-[#0B1D3A]/60 hover:text-[#0B1D3A]"
+                        ? "text-[#09032F]"
+                        : "text-[#09032F]/60 hover:text-[#09032F]"
                     }`
                   }
                 >
@@ -76,7 +76,7 @@ export default function Header() {
                     <>
                       <span className="relative z-10">{link.label}</span>
                       <span
-                        className={`pointer-events-none absolute bottom-1 left-1/2 h-0.5 -translate-x-1/2 bg-[#C8102E] transition-all duration-300 ${
+                        className={`pointer-events-none absolute bottom-1 left-1/2 h-0.5 -translate-x-1/2 bg-[#ED3237] transition-all duration-300 ${
                           isActive ? "w-4/5" : "w-0 group-hover:w-4/5"
                         }`}
                       />
@@ -89,11 +89,11 @@ export default function Header() {
             {/* Desktop CTA */}
             <div className="hidden md:flex">
               <Link
-                to="/gallery"
-                className="group relative overflow-hidden rounded-full border border-[#0B1D3A]/40 px-5 py-2.5 text-sm font-semibold tracking-wide text-[#0B1D3A] transition-all duration-300 hover:border-[#0B1D3A] hover:text-[#FFFFFF]"
+                to="/shop-now"
+                className="group relative overflow-hidden rounded-full border border-[#09032F]/40 px-5 py-2.5 text-sm font-semibold tracking-wide text-[#09032F] transition-all duration-300 hover:border-[#09032F] hover:text-[#FFFFFF]"
               >
                 <span className="relative z-10">Shop Now</span>
-                <span className="absolute inset-0 -translate-x-full bg-[#0B1D3A] transition-transform duration-300 group-hover:translate-x-0" />
+                <span className="absolute inset-0 -translate-x-full bg-[#09032F] transition-transform duration-300 group-hover:translate-x-0" />
               </Link>
             </div>
 
@@ -103,7 +103,7 @@ export default function Header() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="relative flex h-10 w-10 items-center justify-center rounded-md text-[#0B1D3A] transition-colors hover:text-[#C8102E] md:hidden"
+              className="relative flex h-10 w-10 items-center justify-center rounded-md text-[#09032F] transition-colors hover:text-[#ED3237] md:hidden"
             >
               <span className="sr-only">Toggle menu</span>
               <div className="flex h-5 w-6 flex-col justify-between">
@@ -130,7 +130,7 @@ export default function Header() {
 
       {/* Mobile menu panel — sits above hero */}
       <div
-        className={`md:hidden overflow-hidden bg-[#0B1D3A] transition-[max-height,opacity] duration-500 ease-in-out ${
+        className={`md:hidden overflow-hidden bg-[#09032F] transition-[max-height,opacity] duration-500 ease-in-out ${
           menuOpen ? "max-h-125 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -150,7 +150,7 @@ export default function Header() {
                       : "-translate-y-2 opacity-0"
                   } ${
                     isActive
-                      ? "text-[#0B1D3A] bg-[#FFFFFF]"
+                      ? "text-[#09032F] bg-[#FFFFFF]"
                       : "text-[#FFFFFF]/70 hover:bg-[#FFFFFF]/10 hover:text-[#FFFFFF]"
                   }`
                 }
@@ -160,12 +160,12 @@ export default function Header() {
             ))}
 
             <Link
-              to="/gallery"
+              to="/shop-now"
               onClick={() => setMenuOpen(false)}
               style={{
                 transitionDelay: `${menuOpen ? NAV_LINKS.length * 60 : 0}ms`,
               }}
-              className={`mt-2 rounded-full border border-[#C8102E]/60 px-5 py-3 text-center text-sm font-semibold tracking-wide text-[#C8102E] transition-all duration-300 hover:bg-[#C8102E] hover:text-[#FFFFFF] ${
+              className={`mt-2 rounded-full border border-[#ED3237]/60 px-5 py-3 text-center text-sm font-semibold tracking-wide text-[#ED3237] transition-all duration-300 hover:bg-[#ED3237] hover:text-[#FFFFFF] ${
                 menuOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
               }`}
             >

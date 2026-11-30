@@ -61,21 +61,21 @@ export default function FeaturedCollection() {
           <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:flex-row sm:items-end">
             <div className="max-w-xl">
               <div className="mb-3 flex items-center gap-3">
-                <span className="h-px w-8 bg-[#0B1D3A]/50" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#0B1D3A]/70 sm:text-xs">
+                <span className="h-px w-8 bg-[#09032F]/50" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#09032F]/70 sm:text-xs">
                   The Collection
                 </span>
               </div>
-              <h2 className="text-3xl font-black leading-tight tracking-tight text-[#0B1D3A] sm:text-4xl lg:text-5xl">
+              <h2 className="text-3xl font-black leading-tight tracking-tight text-[#09032F] sm:text-4xl lg:text-5xl">
                 Built for the bold.
                 <br />
-                <span className="text-[#0B1D3A]/40">Worn by the faithful.</span>
+                <span className="text-[#09032F]/40">Worn by the faithful.</span>
               </h2>
             </div>
 
             <Link
-              to="/gallery"
-              className="group inline-flex items-center gap-2 self-start text-sm font-semibold uppercase tracking-wider text-[#0B1D3A] sm:self-auto"
+              to="/shop-now"
+              className="group inline-flex items-center gap-2 self-start text-sm font-semibold uppercase tracking-wider text-[#09032F] sm:self-auto"
             >
               View All
               <span className="relative overflow-hidden">
@@ -93,7 +93,7 @@ export default function FeaturedCollection() {
                   />
                 </svg>
               </span>
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#C8102E] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#ED3237] transition-all duration-300 group-hover:w-full" />
             </Link>
           </div>
 
@@ -121,14 +121,14 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <CardWrapper
       {...(wrapperProps as any)}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl bg-[#0B1D3A]/5 transition-all duration-300 ${
+      className={`group relative flex flex-col overflow-hidden rounded-2xl bg-[#09032F]/5 transition-all duration-300 ${
         isDisabled
           ? "cursor-default"
-          : "hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(11,29,58,0.5)]"
+          : "hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(9,3,47,0.5)]"
       }`}
     >
       {/* Image wrapper */}
-      <div className="relative aspect-4/5 w-full overflow-hidden bg-[#0B1D3A]/5">
+      <div className="relative aspect-4/5 w-full overflow-hidden bg-[#09032F]/5">
         <img
           src={product.image}
           alt={product.category}
@@ -140,8 +140,8 @@ function ProductCard({ product }: { product: Product }) {
 
         {/* Overlay for disabled state */}
         {isDisabled && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0B1D3A]/30 backdrop-blur-[2px]">
-            <span className="rounded-full bg-[#FFFFFF] px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#0B1D3A]">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#09032F]/30 backdrop-blur-[2px]">
+            <span className="rounded-full bg-[#FFFFFF] px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#09032F]">
               Coming Soon
             </span>
           </div>
@@ -149,7 +149,7 @@ function ProductCard({ product }: { product: Product }) {
 
         {/* Top badge (Best Seller / New) */}
         {product.badge && !isDisabled && (
-          <div className="absolute left-3 top-3 z-10 rounded-full bg-[#C8102E] px-3 py-1.5">
+          <div className="absolute left-3 top-3 z-10 rounded-full bg-[#ED3237] px-3 py-1.5">
             <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#FFFFFF]">
               {product.badge}
             </span>
@@ -160,7 +160,7 @@ function ProductCard({ product }: { product: Product }) {
       {/* Info footer */}
       <div className="flex flex-1 items-center justify-between px-4 py-4 sm:px-5">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0B1D3A]/50">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#09032F]/50">
             {product.category}
           </p>
         </div>
