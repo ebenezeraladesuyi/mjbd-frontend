@@ -41,7 +41,7 @@ export default function Hero() {
               {/* CTAs */}
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  to="/gallery"
+                  to="/shop-now"
                   className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-[#09032F] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:shadow-[0_10px_30px_-10px_rgba(9,3,47,0.6)]"
                 >
                   <span className="relative z-10 flex items-center gap-2">
@@ -64,7 +64,7 @@ export default function Hero() {
                 </Link>
 
                 <Link
-                  to="/gallery"
+                  to="/shop-now"
                   className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#ED3237]/40 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#ED3237] transition-all duration-300 hover:border-[#ED3237] hover:bg-[#ED3237] hover:text-[#FFFFFF]"
                 >
                   Customize Yours
