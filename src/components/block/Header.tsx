@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import logo from "../../assets/logo/logo-navy-blue.png"
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -52,10 +53,11 @@ export default function Header() {
               className="group relative flex items-center"
               aria-label="MJBD Home"
             >
-              <span className="text-2xl font-black tracking-[0.25em] text-[#09032F] transition-colors duration-300 group-hover:text-[#ED3237] sm:text-3xl">
+              {/* <span className="text-2xl font-black tracking-[0.25em] text-[#09032F] transition-colors duration-300 group-hover:text-[#ED3237] sm:text-3xl">
                 LOGO
-              </span>
-              <span className="pointer-events-none absolute -bottom-1 left-0 h-0.5 w-0 bg-[#ED3237] transition-all duration-500 group-hover:w-full" />
+              </span> */}
+              <img src={logo} className="w-30" alt="" />
+              {/* <span className="pointer-events-none absolute -bottom-1 left-0 h-0.5 w-0 bg-[#ED3237] transition-all duration-500 group-hover:w-full" /> */}
             </Link>
 
             {/* Desktop nav */}

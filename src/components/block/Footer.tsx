@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logo from "../../assets/logo/logo-white.png"
 
 const QUICK_LINKS = [
   { label: "Home", to: "/" },
@@ -74,9 +75,10 @@ export default function Footer() {
                 className="group inline-block"
                 aria-label="MJBD Home"
               >
-                <span className="text-2xl font-black tracking-[0.25em] text-[#FFFFFF] transition-colors duration-300 group-hover:text-[#ED3237] sm:text-3xl">
+                {/* <span className="text-2xl font-black tracking-[0.25em] text-[#FFFFFF] transition-colors duration-300 group-hover:text-[#ED3237] sm:text-3xl">
                   LOGO
-                </span>
+                </span> */}
+                <img src={logo} className="w-33" alt="" />
               </Link>
 
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#FFFFFF]/60">
