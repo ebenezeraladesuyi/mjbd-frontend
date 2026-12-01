@@ -1,11 +1,19 @@
 // import React from 'react'
 
-import About from "./About"
+
+import AboutHero from "./AboutHero"
+import AboutMJBD from "./AboutMjbd"
+import AboutOwner from "./AboutOwner"
+import AboutVisionMission from "./AboutVisionMission"
 
 const AboutComp = () => {
   return (
     <div>
-        <About/>
+        <AboutHero/>
+        <AboutMJBD/>
+        <AboutOwner/>
+        <AboutVisionMission/>
+
     </div>
   )
 }

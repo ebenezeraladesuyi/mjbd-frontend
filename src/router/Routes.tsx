@@ -4,6 +4,7 @@ import HomeLayout from "../layout/HomeLayout";
 import ContactLayout from "../layout/ContactLayout";
 import ContactComp from "../pages/contact/ContactComp";
 import AboutLayout from "../layout/AboutLayout";
+import AboutComp from "../pages/about/AboutComp";
 
 const HomeComp = lazy(() => import("../pages/home/HomeComp"));
 
@@ -36,7 +37,7 @@ export const element = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <ContactComp />,
+        element: <AboutComp />,
       },
     ],
   },
