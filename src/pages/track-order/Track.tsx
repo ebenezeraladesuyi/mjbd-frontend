@@ -87,8 +87,92 @@ export default function Track() {
                 </button>
               </div>
               {/* Order-Details */}
-              <div className="h-[calc(100%-96px)] w-full">
-                <div className="h-full w-[50%g]"></div>
+              <div className="h-[calc(100%-96px)] w-full flex flex-col lg:flex-row">
+                {/* Left Column */}
+                <div className="h-full w-full lg:w-1/2 min-w-0 p-0 lg:p-10 flex gap-10 lg:gap-12 overflow-y-auto bg-white">
+                  <h2 className="text-xl font-bold text-[#09032F]">
+                    Order Details:
+                  </h2>
+                  <div className="flex flex-col gap-3 lg:gap-3">
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Tracking ID:
+                      </span>{" "}
+                      {trackingId}
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Clothing Item:
+                      </span>{" "}
+                      T-Shirt
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">Size:</span>{" "}
+                      Medium
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">Color:</span>{" "}
+                      Blue
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Inscription:
+                      </span>{" "}
+                      "Making Jesus A Big Deal"
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Customization:
+                      </span>{" "}
+                      Front Only
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Quantity:
+                      </span>{" "}
+                      2
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Delivery Address:
+                      </span>{" "}
+                      Adebayo Road, Ado-Ekiti, Ekiti-State
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">Price:</span>{" "}
+                      <span className="text-[#09032F] font-semibold">
+                        #20,000.00
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right Column */}
+                <div className="h-full w-full lg:w-1/2 min-w-0 p-0 lg:p-10 flex flex-col gap-10 lg:gap-12 overflow-y-auto bg-white">
+                  <h2 className="text-xl font-bold text-[#09032F]">
+                    Tracking Information:
+                  </h2>
+                  <div className="flex flex-col gap-3 lg:gap-3">
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Current Status:
+                      </span>{" "}
+                      In Transit
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Estimated Delivery:
+                      </span>{" "}
+                      5-7 Business Days
+                    </p>
+                    <p className="text-[#09032F] leading-relaxed">
+                      <span className="font-bold text-[#ED3237]">
+                        Last Updated:
+                      </span>{" "}
+                      2023-10-15 14:30:00
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>,
