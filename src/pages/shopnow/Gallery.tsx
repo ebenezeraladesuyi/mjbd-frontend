@@ -34,11 +34,18 @@ const Gallery = () => {
       try {
         setLoading(true);
         setError(null);
-        const res = await api.get<ProductsResponse>("/api/products/list-products");
-        if (!cancelled) setProducts(res.data.products);
+        const res = await api.get<ProductsResponse>(
+          "/api/products/list-products"
+        );
+        if (!cancelled) {
+          // guard: never set undefined
+          setProducts(res.data?.products ?? []);
+        }
       } catch (e) {
-        if (!cancelled)
+        if (!cancelled) {
+          setProducts([]); // guard: reset to empty, not undefined
           setError(e instanceof Error ? e.message : "Failed to load designs");
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -50,7 +57,10 @@ const Gallery = () => {
   }, []);
 
   return (
-    <section className="min-h-screen w-full bg-slate-50 px-4 py-12" id="gallery">
+    <section
+      className="min-h-screen w-full bg-slate-50 px-4 py-12"
+      id="gallery"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 text-center">
           <h2 className="animate-[slideUp_0.5s_ease] text-3xl font-extrabold text-[#0D234F] sm:text-5xl">
@@ -80,13 +90,13 @@ const Gallery = () => {
           </div>
         )}
 
-        {!loading && !error && products.length === 0 && (
+        {!loading && !error && (products?.length ?? 0) === 0 && (
           <p className="py-20 text-center text-sm text-slate-500">
             No designs available yet.
           </p>
         )}
 
-        {!loading && !error && products?.length > 0 && (
+        {!loading && !error && (products?.length ?? 0) > 0 && (
           <div className="grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {products.map((p, i) => (
               <div
@@ -95,17 +105,17 @@ const Gallery = () => {
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 <Card
-                id={p._id}
-                image={p.images[0] ?? ""}
-                name={p.name}
-                category={p.category}
-                price={p.basePrice.toLocaleString()}
-                color={p.colors[0] ?? ""}
-                size={p.sizes[0] ?? ""}
-                description={p.badge ?? ""}
-                comingSoon={p.comingSoon}
-                button="Shop Design"
-              />
+                  id={p._id}
+                  image={p.images?.[0] ?? ""}
+                  name={p.name}
+                  category={p.category}
+                  price={p.basePrice?.toLocaleString() ?? "0"}
+                  color={p.colors?.[0] ?? ""}
+                  size={p.sizes?.[0] ?? ""}
+                  description={p.badge ?? ""}
+                  comingSoon={p.comingSoon}
+                  button="Shop Design"
+                />
               </div>
             ))}
           </div>
