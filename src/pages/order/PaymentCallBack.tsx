@@ -1,7 +1,15 @@
-// e.g. src/pages/PaymentCallback.tsx → route "/payment/callback"
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import api from "../../Utils/api";
+
+type VerifyResponse = {
+  success?: boolean;
+  status?: string | boolean;
+  message?: string;
+  orderId?: string;
+  payment?: { status?: string };
+  data?: { status?: string };
+};
 
 const PaymentCallback = () => {
   const [params] = useSearchParams();
@@ -18,18 +26,30 @@ const PaymentCallback = () => {
     }
 
     api
-      .get(`/api/payments/verify/${reference}`)
+      .get<VerifyResponse>(`/api/payments/verify/${reference}`)
       .then((res) => {
         const data = res.data;
-        // adjust to your real shape
+
+        // Handle multiple possible shapes from the backend:
+        // 1) { success: true, status: "success" }
+        // 2) { success: true, payment: { status: "success" } }
+        // 3) raw Paystack: { status: true, data: { status: "success" } }
         const ok =
-          data.success === true &&
-          (data.status === "success" || data.payment?.status === "success");
+          (data.success === true &&
+            (data.status === "success" ||
+              data.payment?.status === "success")) ||
+          (data.status === true && data.data?.status === "success");
 
         if (ok) {
           setStatus("ok");
           localStorage.setItem("lastReference", reference);
-          setTimeout(() => navigate("/verify", { state: { reference } }), 1500);
+          if (data.orderId) {
+            localStorage.setItem("orderId", data.orderId);
+          }
+          setTimeout(
+            () => navigate("/verify", { state: { reference } }),
+            1500
+          );
         } else {
           setStatus("fail");
           setMessage(data.message ?? "Payment was not successful.");
@@ -51,18 +71,22 @@ const PaymentCallback = () => {
           <p className="text-slate-600">Verifying payment…</p>
         </>
       )}
+
       {status === "ok" && (
         <>
-          <h1 className="text-2xl font-bold text-green-600">Payment Confirmed!</h1>
+          <h1 className="text-2xl font-bold text-green-600">
+            Payment Confirmed!
+          </h1>
           <p className="text-slate-600">Redirecting to your order…</p>
         </>
       )}
+
       {status === "fail" && (
         <>
           <h1 className="text-2xl font-bold text-red-600">Payment Failed</h1>
           <p className="text-center text-slate-600">{message}</p>
           <button
-            onClick={() => navigate("/gallery")}
+            onClick={() => navigate("/shop-now")}
             className="rounded-xl bg-[#010738] px-5 py-2.5 text-sm font-semibold text-white"
           >
             Back to Shop
