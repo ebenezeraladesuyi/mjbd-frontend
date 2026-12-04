@@ -1,9 +1,10 @@
-import ShippingAddress from "./ShippingAddress"
+
+import PaymentCallback from "./PaymentCallBack"
 
 const OrderComp = () => {
   return (
     <div>
-        <ShippingAddress/>
+        <PaymentCallback/>
     </div>
   )
 }

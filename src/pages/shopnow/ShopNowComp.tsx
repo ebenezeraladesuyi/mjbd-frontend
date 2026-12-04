@@ -1,12 +1,13 @@
 
-import Customize from "./Customize"
+import Gallery from "./Gallery"
 import ShopNowHero from "./ShopNowHero"
 
 const ShopNowComp = () => {
   return (
     <div>
         <ShopNowHero/>
-       <Customize/>
+        <Gallery/>
+    
     </div>
   )
 }
