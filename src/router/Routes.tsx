@@ -25,7 +25,7 @@ export const element = createBrowserRouter([
         ]
     },
     {
-        path: "/gallery",
+        path: "/shop-now",
         element: <ShopNowLayout />,
         children: [
             {
