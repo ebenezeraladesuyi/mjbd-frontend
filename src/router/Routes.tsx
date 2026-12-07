@@ -36,7 +36,7 @@ export const element = createBrowserRouter([
                 element: <TrackComp />
             }
         ]
-    }
+    },
     {
         path: "/shop-now",
         element: <ShopNowLayout />,
