@@ -200,7 +200,7 @@ const CustomizeForYou = () => {
       if (authorizationUrl) {
         window.location.href = authorizationUrl;
       } else {
-        navigate("/order", { state: { orderId, total } });
+        navigate("/verify", { state: { orderId, total } });
       }
     } catch (e) {
       const msg =
@@ -656,7 +656,7 @@ const CustomizeForYou = () => {
 
       {/* CONFIRM MODAL */}
       {showConfirm && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
             <h2 className="text-center text-lg font-bold text-[#010738]">
               Are you sure you want to pay?
