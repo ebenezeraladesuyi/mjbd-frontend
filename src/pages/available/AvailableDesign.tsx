@@ -35,7 +35,7 @@ const colorSwatches: Record<string, string> = {
   Ash: "#b2b2b2",
   Navy: "#1e3a8a",
   Blue: "#3b82f6",
-  "Royal Blue": "#1d4ed8",
+  RoyalBlue: "#1d4ed8",
   Red: "#ef4444",
 };
 

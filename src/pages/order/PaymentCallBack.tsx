@@ -3,12 +3,9 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import api from "../../Utils/api";
 
 type VerifyResponse = {
-  success?: boolean;
-  status?: string | boolean;
-  message?: string;
-  orderId?: string;
-  payment?: { status?: string };
-  data?: { status?: string };
+  success: boolean;
+  status: string;
+  amount: number;
 };
 
 const PaymentCallback = () => {
@@ -25,41 +22,31 @@ const PaymentCallback = () => {
       return;
     }
 
+    // clean the URL
+    navigate("/verify", { replace: true });
+
     api
       .get<VerifyResponse>(`/api/payments/verify/${reference}`)
       .then((res) => {
         const data = res.data;
 
-        // Handle multiple possible shapes from the backend:
-        // 1) { success: true, status: "success" }
-        // 2) { success: true, payment: { status: "success" } }
-        // 3) raw Paystack: { status: true, data: { status: "success" } }
-        const ok =
-          (data.success === true &&
-            (data.status === "success" ||
-              data.payment?.status === "success")) ||
-          (data.status === true && data.data?.status === "success");
-
-        if (ok) {
+        // matches backend exactly: { success, status, amount }
+        if (data.success === true && data.status === "success") {
           setStatus("ok");
           localStorage.setItem("lastReference", reference);
-          if (data.orderId) {
-            localStorage.setItem("orderId", data.orderId);
-          }
+          localStorage.setItem("orderId", reference); // reference IS the order id
           setTimeout(
-            () => navigate("/verify", { state: { reference } }),
+            () => navigate("/order", { state: { reference, orderId: reference } }),
             1500
           );
         } else {
           setStatus("fail");
-          setMessage(data.message ?? "Payment was not successful.");
+          setMessage(`Payment ${data.status ?? "failed"}. Please try again.`);
         }
       })
       .catch((e) => {
         setStatus("fail");
-        setMessage(
-          e?.response?.data?.message ?? "Could not verify payment."
-        );
+        setMessage(e?.response?.data?.message ?? "Could not verify payment.");
       });
   }, [params, navigate]);
 
@@ -74,9 +61,7 @@ const PaymentCallback = () => {
 
       {status === "ok" && (
         <>
-          <h1 className="text-2xl font-bold text-green-600">
-            Payment Confirmed!
-          </h1>
+          <h1 className="text-2xl font-bold text-green-600">Payment Confirmed!</h1>
           <p className="text-slate-600">Redirecting to your order…</p>
         </>
       )}
@@ -86,7 +71,7 @@ const PaymentCallback = () => {
           <h1 className="text-2xl font-bold text-red-600">Payment Failed</h1>
           <p className="text-center text-slate-600">{message}</p>
           <button
-            onClick={() => navigate("/shop-now")}
+            onClick={() => navigate("/gallery")}
             className="rounded-xl bg-[#010738] px-5 py-2.5 text-sm font-semibold text-white"
           >
             Back to Shop
