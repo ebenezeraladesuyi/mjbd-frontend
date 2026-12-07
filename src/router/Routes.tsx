@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 import {lazy} from "react"
 import HomeLayout from "../layout/HomeLayout";
+import TrackLayout from "../layout/TrackLayout";
+import TrackComp from "../pages/track-order/TrackComp";
 import ShopNowLayout from "../layout/ShopNowLayout";
 // import ShopNowComp from "../pages/shopnow/ShopNowComp";
 import OrderLayout from "../layout/OrderLayout";
@@ -24,6 +26,17 @@ export const element = createBrowserRouter([
             }
         ]
     },
+
+        {
+        path: "/track",
+        element: <TrackLayout />,
+        children: [
+            {
+                index: true,
+                element: <TrackComp />
+            }
+        ]
+    }
     {
         path: "/shop-now",
         element: <ShopNowLayout />,
