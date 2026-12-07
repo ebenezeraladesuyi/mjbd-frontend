@@ -252,7 +252,7 @@ const AvailableDesign = () => {
           {error ?? "Product not found."}
         </p>
         <button
-          onClick={() => navigate("/shopnow")}
+          onClick={() => navigate("/shop-now")}
           className="rounded-xl bg-[#010738] px-5 py-2.5 text-sm font-semibold text-white"
         >
           Back to Gallery
@@ -471,7 +471,7 @@ const AvailableDesign = () => {
               </div>
 
               <input
-                placeholder="Phone"
+                placeholder="Phone i.e. +234 (Start With Your Country Code)"
                 type="tel"
                 value={customer.phone}
                 onChange={(e) =>
@@ -562,7 +562,7 @@ const AvailableDesign = () => {
 
       {/* CONFIRM MODAL */}
       {showConfirm && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
             <h2 className="text-center text-lg font-bold text-[#010738]">
               Are you sure you want to pay?
