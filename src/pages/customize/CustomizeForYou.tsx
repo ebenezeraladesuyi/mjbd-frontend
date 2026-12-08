@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { Shirt, Minus, Plus, Check, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../Utils/api";
 
 type Tab = "fb" | "front" | "back";
 type Placement = "Front" | "Back" | "FrontAndBack";
 type Size = "M" | "L" | "XL";
+
+type Product = {
+  _id: string;
+  name: string;
+  basePrice: number;
+  images: string[];
+};
 
 const BASE_PRICE = 10000;
 const FB_PRICE = 12000;
@@ -29,6 +36,14 @@ type Region = {
 
 const CustomizeForYou = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // product id passed from gallery
+  const productId =
+    (location.state as { id?: string } | null)?.id ??
+    localStorage.getItem("customizeProductId");
+
+  const [product, setProduct] = useState<Product | null>(null);
 
   const [active, setActive] = useState<Tab>("fb");
   const [frontText, setFrontText] = useState("");
@@ -80,6 +95,15 @@ const CustomizeForYou = () => {
 
   const changeQty = (delta: number) =>
     setQuantity((q) => Math.max(1, Math.min(99, q + delta)));
+
+  // fetch the product from the gallery id
+  useEffect(() => {
+    if (!productId) return;
+    api
+      .get<{ product: Product }>(`/api/products/${productId}/get-product`)
+      .then((r) => setProduct(r.data.product))
+      .catch(() => setProduct(null));
+  }, [productId]);
 
   // fetch regions
   useEffect(() => {
@@ -164,8 +188,8 @@ const CustomizeForYou = () => {
         },
         items: [
           {
-            // ⚠️ ONLY LINE TO CHANGE if backend gives you a real custom product id
-            productId: null,
+            // ✅ real product id from the gallery (fixes the 500)
+            productId: product?._id ?? null,
             color: selectedColor.name,
             size,
             quantity,
@@ -183,8 +207,8 @@ const CustomizeForYou = () => {
       localStorage.setItem(
         "orderPreview",
         JSON.stringify({
-          productName: "Custom Design",
-          image: "",
+          productName: product?.name ?? "Custom Design",
+          image: product?.images?.[0] ?? "",
           unitPrice,
           quantity,
           placement,
@@ -218,6 +242,21 @@ const CustomizeForYou = () => {
         <h1 className="mb-8 text-center text-2xl font-extrabold text-[#010738] sm:text-4xl">
           Customize Your Cloth
         </h1>
+
+        {/* product banner */}
+        {product && (
+          <div className="mx-auto mb-6 flex max-w-md items-center gap-3 rounded-xl bg-white p-3 shadow-sm">
+            <img
+              src={product.images?.[0]}
+              alt={product.name}
+              className="h-14 w-14 rounded-lg object-cover"
+            />
+            <div>
+              <p className="text-xs text-slate-500">Customizing</p>
+              <p className="font-bold text-[#010738]">{product.name}</p>
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* LEFT: PREVIEW */}
@@ -565,7 +604,7 @@ const CustomizeForYou = () => {
               </div>
 
               <input
-                placeholder="Phone"
+                placeholder="Phone i.e. +234 (Start With Your Country Code)"
                 type="tel"
                 value={customer.phone}
                 onChange={(e) =>
