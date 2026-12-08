@@ -134,7 +134,7 @@ const Form: React.FC = () => {
                 <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
                   <HiOutlineMail className="text-[#C62835]" />
                 </div>
-                hello@mjbd.com
+                info@mjbd.com.ng
               </div>
 
               {/* WORKING HOURS */}
