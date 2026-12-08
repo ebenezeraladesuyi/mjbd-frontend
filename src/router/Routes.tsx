@@ -2,59 +2,21 @@ import { createBrowserRouter } from "react-router-dom";
 import { lazy } from "react";
 import HomeLayout from "../layout/HomeLayout";
 import ContactLayout from "../layout/ContactLayout";
-import ContactComp from "../pages/contact/ContactComp";
 import AboutLayout from "../layout/AboutLayout";
-import AboutComp from "../pages/about/AboutComp";
-
-const HomeComp = lazy(() => import("../pages/home/HomeComp"));
-
-export const element = createBrowserRouter([
-  {
-    path: "/",
-    element: <HomeLayout />,
-    children: [
-      {
-        index: true,
-        element: <HomeComp />,
-      },
-    ],
-  },
-
-  {
-    path: "/contact",
-    element: <ContactLayout />,
-    children: [
-      {
-        index: true,
-        element: <ContactComp />,
-      },
-    ],
-  },
-
-   {
-    path: "/about",
-    element: <AboutLayout />,
-    children: [
-      {
-        index: true,
-        element: <AboutComp />,
-      },
-    ],
-  },
-]);
 import TrackLayout from "../layout/TrackLayout";
-import TrackComp from "../pages/track-order/TrackComp";
 import ShopNowLayout from "../layout/ShopNowLayout";
-// import ShopNowComp from "../pages/shopnow/ShopNowComp";
 import OrderLayout from "../layout/OrderLayout";
-import OrderComp from "../pages/order/OrderComp";
 import CustomizeLayout from "../layout/CustomizeLayout";
-import CustomizeForYou from "../pages/customize/CustomizeForYou";
 import AvailableLayout from "../layout/AvailableLayout";
-import AvailableDesign from "../pages/available/AvailableDesign";
 
 const HomeComp = lazy(()=> import("../pages/home/HomeComp"))
 const ShopNowComp = lazy(()=> import("../pages/shopnow/ShopNowComp"))
+const ContactComp = lazy(()=> import("../pages/contact/ContactComp"))
+const AboutComp = lazy(()=> import("../pages/about/AboutComp"))
+const ShopNowComp = lazy(()=> import("../pages/track-order/TrackComp"))
+const OrderComp = lazy(()=> import("../pages/order/OrderComp"))
+const CustomizeForYou = lazy(()=> import("../pages/customize/CustomizeForYou"))
+const AvailableDesign = lazy(()=> import("../pages/available/AvailableDesign"))
 
 export const element = createBrowserRouter([
     {
@@ -118,5 +80,26 @@ export const element = createBrowserRouter([
             }
         ]
     },
+  
+  {
+    path: "/contact",
+    element: <ContactLayout />,
+    children: [
+      {
+        index: true,
+        element: <ContactComp />,
+      },
+    ],
+  },
+  {
+    path: "/about",
+    element: <AboutLayout />,
+    children: [
+      {
+        index: true,
+        element: <AboutComp />,
+      },
+    ],
+  },
 
 ])
