@@ -11,7 +11,7 @@ const AboutVisionMission = () => {
       <section className="w-full bg-white px-4 py-16 md:py-20 flex  justify-center">
         <div className="w-full max-w-4xl text-center animate-[fadeInUp_0.8s_ease-out]">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#C62835] mb-4 justify-center">
-            <span className="w-8 h-[2px] bg-[#C62835]" /> Section 03
+            <span className="w-8 h-[2px] bg-[#C62835]" />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-[#101F3C] leading-tight mb-6">
             Our <span className="text-[#C62835]">Vision</span>
@@ -37,7 +37,7 @@ const AboutVisionMission = () => {
       <section className="w-full bg-slate-50 border-t border-slate-200 px-4 py-16 md:py-20 flex justify-center">
         <div className="w-full max-w-4xl text-center animate-[fadeInUp_0.8s_ease-out]">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#C62835] mb-4 justify-center">
-            <span className="w-8 h-[2px] bg-[#C62835]" /> Section 04
+            <span className="w-8 h-[2px] bg-[#C62835]" />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-[#101F3C] leading-tight mb-6">
             Our <span className="text-[#C62835]">Mission</span>
