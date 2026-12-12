@@ -94,7 +94,7 @@ const Form: React.FC = () => {
     <section
       id="message"
       ref={sectionRef}
-      className="w-full bg-white py-16 lg:py-24 px-4 flex justify-center relative overflow-hidden"
+      className="w-full bg-white  py-16 lg:py-24 px-4 flex justify-center relative overflow-hidden"
     >
       {/* Decorative blobs */}
       <div className="absolute top-0 left-1/4 w-72 h-72 bg-[#C62835]/20 rounded-full blur-3xl pointer-events-none" />
@@ -149,7 +149,7 @@ const Form: React.FC = () => {
         </div>
 
         {/* RIGHT — FORM */}
-        <div className="p-6 sm:p-10 lg:p-12 flex flex-col gap-6 text-white">
+        <div className="p-6 sm:p-10 lg:p-12 flex flex-col gap-6 text-white bg-[#15274b]">
           {isSubmitted ? (
             /* ORIGINAL SUCCESS POPUP — UNCHANGED */
             <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
