@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-import api from "../../Utils/api";
+import { createOrderApi, getProductApi, listRegionsApi } from "../../Utils/api";
 
 type Placement = "Front" | "Back" | "FrontAndBack";
 
@@ -71,39 +71,44 @@ const AvailableDesign = () => {
   const [modalError, setModalError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!productId) {
-      setError("No product selected.");
-      setLoading(false);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      try {
-        setLoading(true);
-        const res = await api.get<{ success: boolean; product: Product }>(
-          `/api/products/${productId}/get-product`
-        );
-        if (!cancelled) {
-          setProduct(res.data.product);
-          setColor(res.data.product.colors[0] ?? "");
-          setSize(res.data.product.sizes[0] ?? "");
-        }
-      } catch (e) {
-        if (!cancelled)
-          setError(e instanceof Error ? e.message : "Could not load product");
-      } finally {
-        if (!cancelled) setLoading(false);
+  if (!productId) {
+    setError("No product selected.");
+    setLoading(false);
+    return;
+  }
+  let cancelled = false;
+  (async () => {
+    try {
+      setLoading(true);
+      const data = await getProductApi(productId);
+      if (!cancelled) {
+        setProduct(data.product);
+        setColor(data.product.colors[0] ?? "");
+        setSize(data.product.sizes[0] ?? "");
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [productId]);
+    } catch (e) {
+      if (!cancelled)
+        setError(e instanceof Error ? e.message : "Could not load product");
+    } finally {
+      if (!cancelled) setLoading(false);
+    }
+  })();
+  return () => {
+    cancelled = true;
+  };
+}, [productId]);
 
-  useEffect(() => {
-    api
-      .get<{ regions: Region[] }>("/api/regions/list-region")
-      .then((r) => setRegions(r.data.regions.filter((x) => x.active)))
+  // useEffect(() => {
+  //   api
+  //     .get<{ regions: Region[] }>("/api/regions/list-region")
+  //     .then((r) => setRegions(r.data.regions.filter((x) => x.active)))
+  //     .catch(() => setRegions([]));
+  // }, []);
+
+  // fetch regions
+    useEffect(() => {
+    listRegionsApi()
+      .then((data) => setRegions((data.regions ?? []).filter((x: Region) => x.active)))
       .catch(() => setRegions([]));
   }, []);
 
@@ -174,68 +179,68 @@ const AvailableDesign = () => {
   };
 
   const handleConfirmYes = async () => {
-    if (!product) return;
-    setShowConfirm(false);
-    setSubmitting(true);
-    setModalError(null);
+  if (!product) return;
+  setShowConfirm(false);
+  setSubmitting(true);
+  setModalError(null);
 
-    try {
-      const res = await api.post("/api/orders/create-orders", {
-        customer: {
-          name: customer.name,
-          email: customer.email,
-          phone: customer.phone,
-          address: customer.address,
-          country,
-          ...(statesForCountry.length > 0 ? { state } : {}),
-        },
-        items: [
-          {
-            productId: product._id,
-            color,
-            size,
-            quantity,
-            placement,
-            // pre-made design → product name is the inscription
-            frontInscription: needsFront ? product.name : "",
-            backInscription: needsBack ? product.name : "",
-          },
-        ],
-      });
-
-      const { orderId, authorizationUrl, total } = res.data;
-
-      localStorage.setItem("orderId", orderId);
-      localStorage.setItem("orderTotal", String(total));
-      localStorage.setItem(
-        "orderPreview",
-        JSON.stringify({
-          productName: product.name,
-          image: product.images[0] ?? "",
-          unitPrice,
-          quantity,
-          placement,
+  try {
+    const data = await createOrderApi({
+      customer: {
+        name: customer.name,
+        email: customer.email,
+        phone: customer.phone,
+        address: customer.address,
+        country,
+        ...(statesForCountry.length > 0 ? { state } : {}),
+      },
+      items: [
+        {
+          productId: product._id,
           color,
           size,
-          shippingFee,
-          total,
-        })
-      );
+          quantity,
+          placement,
+          // pre-made design → product name is the inscription
+          frontInscription: needsFront ? product.name : "",
+          backInscription: needsBack ? product.name : "",
+        },
+      ],
+    });
 
-      if (authorizationUrl) {
-        window.location.href = authorizationUrl;
-      } else {
-        navigate("/verify", { state: { orderId, total } });
-      }
-    } catch (e) {
-      const msg =
-        (e as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ?? "Could not create order";
-      setModalError(msg);
-      setSubmitting(false);
-      setShowShipping(true);
+    const { orderId, authorizationUrl, total } = data;
+
+    localStorage.setItem("orderId", orderId);
+    localStorage.setItem("orderTotal", String(total));
+    localStorage.setItem(
+      "orderPreview",
+      JSON.stringify({
+        productName: product.name,
+        image: product.images[0] ?? "",
+        unitPrice,
+        quantity,
+        placement,
+        color,
+        size,
+        shippingFee,
+        total,
+      })
+    );
+
+    if (authorizationUrl) {
+      window.location.href = authorizationUrl;
+    } else {
+      navigate("/verify", { state: { orderId, total } });
     }
-  };
+  } catch (e) {
+    const msg =
+      (e as { response?: { data?: { message?: string } } })?.response?.data
+        ?.message ?? "Could not create order";
+    setModalError(msg);
+    setSubmitting(false);
+    setShowShipping(true);
+  }
+};
 
   if (loading) {
     return (

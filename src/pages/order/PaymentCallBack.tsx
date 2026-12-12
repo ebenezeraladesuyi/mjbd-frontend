@@ -116,7 +116,7 @@ const PaymentCallback = () => {
     </div>
 
           <button
-            onClick={() => navigate("/track-order")}
+            onClick={() => navigate("/track")}
             className="mt-6 w-full rounded-xl bg-[#010738] py-2.5 text-sm font-semibold text-white"
           >
             Track Order

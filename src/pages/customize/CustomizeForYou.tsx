@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Shirt, Minus, Plus, Check, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-import api from "../../Utils/api";
+import { createOrderApi, getProductApi, listRegionsApi } from "../../Utils/api";
 
 type Tab = "fb" | "front" | "back";
 type Placement = "Front" | "Back" | "FrontAndBack";
@@ -98,20 +98,18 @@ const CustomizeForYou = () => {
 
   // fetch the product from the gallery id
   useEffect(() => {
-    if (!productId) return;
-    api
-      .get<{ product: Product }>(`/api/products/${productId}/get-product`)
-      .then((r) => setProduct(r.data.product))
-      .catch(() => setProduct(null));
-  }, [productId]);
+  if (!productId) return;
+  getProductApi(productId)
+    .then((data) => setProduct(data.product))
+    .catch(() => setProduct(null));
+}, [productId]);
 
   // fetch regions
   useEffect(() => {
-    api
-      .get<{ regions: Region[] }>("/api/regions/list-region")
-      .then((r) => setRegions(r.data.regions.filter((x) => x.active)))
-      .catch(() => setRegions([]));
-  }, []);
+  listRegionsApi()
+    .then((data) => setRegions((data.regions ?? []).filter((x: Region) => x.active)))
+    .catch(() => setRegions([]));
+}, []);
 
   const countries = useMemo(
     () => [...new Set(regions.map((r) => r.country))],
@@ -171,70 +169,69 @@ const CustomizeForYou = () => {
     setShowConfirm(true);
   };
 
-  const handleConfirmYes = async () => {
-    setShowConfirm(false);
-    setSubmitting(true);
-    setModalError(null);
+ const handleConfirmYes = async () => {
+  setShowConfirm(false);
+  setSubmitting(true);
+  setModalError(null);
 
-    try {
-      const res = await api.post("/api/orders/create-orders", {
-        customer: {
-          name: customer.name,
-          email: customer.email,
-          phone: customer.phone,
-          address: customer.address,
-          country,
-          ...(statesForCountry.length > 0 ? { state } : {}),
-        },
-        items: [
-          {
-            // ✅ real product id from the gallery (fixes the 500)
-            productId: product?._id ?? null,
-            color: selectedColor.name,
-            size,
-            quantity,
-            placement,
-            frontInscription: showFront ? frontText : "",
-            backInscription: showBack ? backText : "",
-          },
-        ],
-      });
-
-      const { orderId, authorizationUrl, total } = res.data;
-
-      localStorage.setItem("orderId", orderId);
-      localStorage.setItem("orderTotal", String(total));
-      localStorage.setItem(
-        "orderPreview",
-        JSON.stringify({
-          productName: product?.name ?? "Custom Design",
-          image: product?.images?.[0] ?? "",
-          unitPrice,
-          quantity,
-          placement,
+  try {
+    const data = await createOrderApi({
+      customer: {
+        name: customer.name,
+        email: customer.email,
+        phone: customer.phone,
+        address: customer.address,
+        country,
+        ...(statesForCountry.length > 0 ? { state } : {}),
+      },
+      items: [
+        {
+          productId: product?._id ?? null,
           color: selectedColor.name,
           size,
-          shippingFee,
-          total,
-          frontInscription: frontText,
-          backInscription: backText,
-        })
-      );
+          quantity,
+          placement,
+          frontInscription: showFront ? frontText : "",
+          backInscription: showBack ? backText : "",
+        },
+      ],
+    });
 
-      if (authorizationUrl) {
-        window.location.href = authorizationUrl;
-      } else {
-        navigate("/verify", { state: { orderId, total } });
-      }
-    } catch (e) {
-      const msg =
-        (e as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ?? "Could not create order";
-      setModalError(msg);
-      setSubmitting(false);
-      setShowShipping(true);
+    const { orderId, authorizationUrl, total } = data;
+
+    localStorage.setItem("orderId", orderId);
+    localStorage.setItem("orderTotal", String(total));
+    localStorage.setItem(
+      "orderPreview",
+      JSON.stringify({
+        productName: product?.name ?? "Custom Design",
+        image: product?.images?.[0] ?? "",
+        unitPrice,
+        quantity,
+        placement,
+        color: selectedColor.name,
+        size,
+        shippingFee,
+        total,
+        frontInscription: frontText,
+        backInscription: backText,
+      })
+    );
+
+    if (authorizationUrl) {
+      window.location.href = authorizationUrl;
+    } else {
+      navigate("/verify", { state: { orderId, total } });
     }
-  };
+  } catch (e) {
+    const msg =
+      (e as { response?: { data?: { message?: string } } })?.response?.data
+        ?.message ?? "Could not create order";
+    setModalError(msg);
+    setSubmitting(false);
+    setShowShipping(true);
+  }
+};
 
   return (
     <div className="min-h-screen w-full bg-linear-to-b from-slate-50 to-slate-100 py-8 px-4">
