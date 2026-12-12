@@ -2,8 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { FaWhatsapp, FaPaperPlane } from "react-icons/fa";
-import { FiInstagram } from "react-icons/fi";
-import { MdOutlineMail, MdClose } from "react-icons/md";
+// import { FiInstagram } from "react-icons/fi";
+import { 
+          // MdOutlineMail, 
+          MdClose 
+        } from "react-icons/md";
 
 type Message = {
   id: number;
@@ -60,50 +63,50 @@ const Contact = () => {
   };
 
   /* ---------- cards ---------- */
-  const cards = [
-    {
-      title: "Email Us",
-      desc: "Have questions about our products or orders? Send us an email.",
-      action: "Send an email",
-      icon: <MdOutlineMail />,
-      href: "mailto:hello@yourbrand.com",
-      onClick: undefined,
-    },
-    {
-      title: "WhatsApp",
-      desc: "Need quick assistance? Chat directly with our team.",
-      action: "Chat with us",
-      icon: <FaWhatsapp />,
-      href: undefined,
-      onClick: () => setShowChat(true),
-    },
-    {
-      title: "Instagram",
-      desc: "Discover new drops, collections and updates.",
-      action: "Follow us",
-      icon: <FiInstagram />,
-      href: "https://instagram.com/yourbrand",
-      onClick: undefined,
-    },
-  ];
+  // const cards = [
+  //   {
+  //     title: "Email Us",
+  //     desc: "Have questions about our products or orders? Send us an email.",
+  //     action: "Send an email",
+  //     icon: <MdOutlineMail />,
+  //     href: "mailto:hello@yourbrand.com",
+  //     onClick: undefined,
+  //   },
+  //   {
+  //     title: "WhatsApp",
+  //     desc: "Need quick assistance? Chat directly with our team.",
+  //     action: "Chat with us",
+  //     icon: <FaWhatsapp />,
+  //     href: undefined,
+  //     onClick: () => setShowChat(true),
+  //   },
+  //   {
+  //     title: "Instagram",
+  //     desc: "Discover new drops, collections and updates.",
+  //     action: "Follow us",
+  //     icon: <FiInstagram />,
+  //     href: "https://instagram.com/yourbrand",
+  //     onClick: undefined,
+  //   },
+  // ];
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-br from-[#0b1528] via-[#101F3C] to-[#15274b] flex flex-col items-center justify-center px-4 py-12 md:py-20 overflow-hidden">
+    <div className="w-full min-h-screen bg-linear-to-br from-[#0b1528] via-[#101F3C] to-[#15274b] flex flex-col items-center justify-center px-4 py-12 md:py-16 overflow-hidden">
       {/* Decorative top bar */}
-      <div className="w-full max-w-5xl h-1 bg-gradient-to-r from-transparent via-[#C62835] to-transparent mb-10 md:mb-16" />
+      <div className="w-full max-w-5xl h-1 bg-linear-to-r from-transparent via-[#C62835] to-transparent mb-10 md:mb-16" />
 
       <div className="w-full max-w-5xl flex flex-col items-center text-center gap-6 md:gap-8">
         {/* "Contact us" pill */}
         <div className="flex items-center justify-center gap-3 md:gap-4 animate-[fadeInDown_0.8s_ease-out]">
-          <span className="w-8 md:w-14 h-0.5 md:h-[3px] bg-[#C62835] rounded-full" />
+          <span className="w-8 md:w-14 h-0.5 md:h-0.75 bg-[#C62835] rounded-full" />
           <span className="text-[#C62835] text-xs md:text-lg font-semibold tracking-[0.3em] uppercase">
             Contact Us
           </span>
-          <span className="w-8 md:w-14 h-0.5 md:h-[3px] bg-[#C62835] rounded-full" />
+          <span className="w-8 md:w-14 h-0.5 md:h-0.75 bg-[#C62835] rounded-full" />
         </div>
 
         {/* Main heading */}
-        <h1 className="text-white font-extrabold leading-tight text-4xl sm:text-5xl md:text-7xl lg:text-8xl animate-[fadeInUp_0.9s_ease-out_0.1s_both] bg-gradient-to-r from-white via-white to-white/70 bg-clip-text">
+        <h1 className="text-white font-extrabold leading-tight text-4xl sm:text-5xl md:text-7xl lg:text-8xl animate-[fadeInUp_0.9s_ease-out_0.1s_both] bg-linear-to-r from-white via-white to-white/70 bg-clip-text">
           GET IN TOUCH
         </h1>
 
@@ -114,7 +117,7 @@ const Contact = () => {
         </p>
 
         {/* CTA buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 md:mt-6 animate-[fadeInUp_1.1s_ease-out_0.4s_both]">
+        {/* <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 md:mt-6 animate-[fadeInUp_1.1s_ease-out_0.4s_both]">
           <a
             href="#message"
             className="group relative inline-flex items-center justify-center px-8 py-3.5 md:px-10 md:py-4 rounded-full bg-[#C62835] text-white font-semibold text-sm md:text-base shadow-lg shadow-[#C62835]/30 hover:shadow-[#C62835]/60 transition-all duration-300 hover:-translate-y-1 hover:scale-105"
@@ -141,10 +144,10 @@ const Contact = () => {
           >
             View Collection
           </a>
-        </div>
+        </div> */}
 
         {/* ===== Three cards (replaces old contact-info grid) ===== */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 md:mt-16">
+        {/* <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 md:mt-16">
           {cards.map((card, i) => {
             const Inner = (
               <div className="group h-full flex flex-col items-start gap-6 rounded-2xl bg-white p-7 md:p-8 text-left shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
@@ -197,7 +200,7 @@ const Contact = () => {
               </button>
             );
           })}
-        </div>
+        </div> */}
       </div>
 
       {/* ===== Chat popup ===== */}
@@ -208,7 +211,7 @@ const Contact = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:w-[380px] h-[88vh] sm:h-[560px] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-[slideUp_0.35s_cubic-bezier(0.16,1,0.3,1)]"
+            className="w-full sm:w-95 h-[88vh] sm:h-140 bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-[slideUp_0.35s_cubic-bezier(0.16,1,0.3,1)]"
           >
             {/* Header */}
             <div className="bg-[#101F3C] text-white px-5 py-4 flex justify-between items-center shrink-0">

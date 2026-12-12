@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Card from "../../components/static/card";
-import api from "../../Utils/api";
+import { listProductsApi } from "../../Utils/api";
 
 type Product = {
   _id: string;
@@ -16,45 +16,37 @@ type Product = {
   description?: string;
 };
 
-type ProductsResponse = {
-  success: boolean;
-  count: number;
-  products: Product[];
-};
-
 const Gallery = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+  let cancelled = false;
 
-    (async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const res = await api.get<ProductsResponse>(
-          "/api/products/list-products"
-        );
-        if (!cancelled) {
-          // guard: never set undefined
-          setProducts(res.data?.products ?? []);
-        }
-      } catch (e) {
-        if (!cancelled) {
-          setProducts([]); // guard: reset to empty, not undefined
-          setError(e instanceof Error ? e.message : "Failed to load designs");
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
+  (async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await listProductsApi();
+      if (!cancelled) {
+        // guard: never set undefined
+        setProducts(data?.products ?? []);
       }
-    })();
+    } catch (e) {
+      if (!cancelled) {
+        setProducts([]); // guard: reset to empty, not undefined
+        setError(e instanceof Error ? e.message : "Failed to load designs");
+      }
+    } finally {
+      if (!cancelled) setLoading(false);
+    }
+  })();
 
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   return (
     <section

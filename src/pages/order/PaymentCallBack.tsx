@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { MdOutlineContentCopy } from "react-icons/md";
-import api from "../../Utils/api";
+import { verifyPaymentApi } from "../../Utils/api";
+// import api from "../../Utils/api";
 
-type VerifyResponse = {
-  success: boolean;
-  status: string;
-  amount: number;
-};
+// type VerifyResponse = {
+//   success: boolean;
+//   status: string;
+//   amount: number;
+// };
 
 const PaymentCallback = () => {
   const [params] = useSearchParams();
@@ -19,39 +20,37 @@ const PaymentCallback = () => {
   const [copied, setCopied] = useState(false);
   const ranRef = useRef(false);
 
-  useEffect(() => {
-    if (ranRef.current) return;
-    ranRef.current = true;
+ useEffect(() => {
+  if (ranRef.current) return;
+  ranRef.current = true;
 
-    const reference = params.get("reference") ?? params.get("trxref");
-    if (!reference) {
-      setStatus("fail");
-      setMessage("No payment reference found.");
-      return;
-    }
+  const reference = params.get("reference") ?? params.get("trxref");
+  if (!reference) {
+    setStatus("fail");
+    setMessage("No payment reference found.");
+    return;
+  }
 
-    // clean the URL
-    navigate("/verify", { replace: true });
+  // clean the URL
+  navigate("/verify", { replace: true });
 
-    api
-      .get<VerifyResponse>(`/api/payments/verify/${reference}`)
-      .then((res) => {
-        const data = res.data;
-        if (data.success === true && data.status === "success") {
-          setStatus("ok");
-          setOrderId(reference);           // reference IS the order id
-          localStorage.setItem("orderId", reference);
-          localStorage.setItem("lastReference", reference);
-        } else {
-          setStatus("fail");
-          setMessage(`Payment ${data.status ?? "failed"}. Please try again.`);
-        }
-      })
-      .catch((e) => {
+  verifyPaymentApi(reference)
+    .then((data) => {
+      if (data.success === true && data.status === "success") {
+        setStatus("ok");
+        setOrderId(reference);           // reference IS the order id
+        localStorage.setItem("orderId", reference);
+        localStorage.setItem("lastReference", reference);
+      } else {
         setStatus("fail");
-        setMessage(e?.response?.data?.message ?? "Could not verify payment.");
-      });
-  }, [params, navigate]);
+        setMessage(`Payment ${data.status ?? "failed"}. Please try again.`);
+      }
+    })
+    .catch((e) => {
+      setStatus("fail");
+      setMessage(e?.response?.data?.message ?? "Could not verify payment.");
+    });
+}, [params, navigate]);
 
   const copyOrderId = async () => {
     if (!orderId) return;
