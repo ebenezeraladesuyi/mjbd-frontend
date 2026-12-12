@@ -30,7 +30,7 @@ const ShopNowHero = () => {
             {/* text + CTA */}
             <div className="flex max-w-lg flex-col gap-4 text-center md:text-left">
               <h1 className="animate-[slideUp_0.6s_ease] text-2xl font-extrabold leading-tight text-white md:text-4xl">
-                Select Our Design OR Customize Your Own <br className="hidden md:block" /> T-Shirt
+                Select Our Design OR Customize Your Own <br className="hidden md:block" />
               </h1>
 
               <p className="animate-[slideUp_0.6s_ease_0.1s_both] text-sm text-white/90 md:text-base">
