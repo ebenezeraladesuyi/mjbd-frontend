@@ -109,11 +109,18 @@ const PaymentCallback = () => {
             </button>
           </div>
 
+          <div className="mt-4 rounded-xl bg-blue-50 p-3 text-center text-sm text-[#010738]">
+      <p>📧 Your Order ID has been sent to your email.</p>
+      <p className="mt-1 text-xs text-slate-600">
+        Please keep it safe — you'll need it for future reference and support.
+      </p>
+    </div>
+
           <button
-            onClick={() => navigate("/shop-now")}
+            onClick={() => navigate("/track-order")}
             className="mt-6 w-full rounded-xl bg-[#010738] py-2.5 text-sm font-semibold text-white"
           >
-            Back to Shop
+            Track Order
           </button>
         </div>
       )}
