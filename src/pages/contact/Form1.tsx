@@ -94,7 +94,7 @@ const Form: React.FC = () => {
     <section
       id="message"
       ref={sectionRef}
-      className="w-full bg-gradient-to-br from-[#0b1528] via-[#101F3C] to-[#15274b] py-16 lg:py-24 px-4 flex justify-center relative overflow-hidden"
+      className="w-full bg-white py-16 lg:py-24 px-4 flex justify-center relative overflow-hidden"
     >
       {/* Decorative blobs */}
       <div className="absolute top-0 left-1/4 w-72 h-72 bg-[#C62835]/20 rounded-full blur-3xl pointer-events-none" />
@@ -109,12 +109,12 @@ const Form: React.FC = () => {
         }`}
       >
         {/* LEFT — CONTACT INFORMATION */}
-        <div className="hidden lg:flex flex-col justify-center gap-6 p-10 bg-gradient-to-br from-[#101F3C] to-[#0b1528] relative overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:20px_20px]" />
+        <div className="hidden lg:flex flex-col justify-center gap-6 p-10 bg-linear-to-br from-[#101F3C] to-[#0b1528] relative overflow-hidden">
+          <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] bg-size-[20px_20px]" />
 
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#C62835] mb-4">
-              <span className="w-8 h-[2px] bg-[#C62835]" />
+              <span className="w-8 h-0.5 bg-[#C62835]" />
               Contact
             </span>
 
