@@ -54,15 +54,6 @@ const Gallery = () => {
       id="gallery"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 text-center">
-          <h2 className="animate-[slideUp_0.5s_ease] text-3xl font-extrabold text-[#0D234F] sm:text-5xl">
-            Our Christian Designs
-          </h2>
-          <div className="mx-auto mt-3 h-1 w-24 rounded-full bg-[#f81121]" />
-          <p className="mx-auto mt-4 max-w-md text-sm text-slate-500 sm:text-base">
-            Pick a design to start customizing your own T-shirt.
-          </p>
-        </div>
 
         {loading && (
           <div className="flex justify-center py-20">
